@@ -3,7 +3,6 @@
 use libs::data::{
     ME,
     ProjectInfo,
-    VERSION,
 };
 use topcoat::{
     Result,
@@ -90,7 +89,6 @@ pub async fn footer() -> Result<impl View> {
                     "<git@plumj.am>"
                 </span>
             </p>
-            <p class="absolute text-xs bottom-1 sm:bottom-2 right-1">"v"(VERSION)</p>
         </div>
     })
 }

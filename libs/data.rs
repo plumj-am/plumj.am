@@ -1,7 +1,5 @@
 use core::fmt;
 
-pub const VERSION: &str = "0.1.0";
-
 pub struct SocialLink {
     pub name: &'static str,
     pub url:  &'static str,

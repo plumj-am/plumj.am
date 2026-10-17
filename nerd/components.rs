@@ -4,7 +4,6 @@
 use libs::data::{
     ME,
     PROJECTS,
-    VERSION,
 };
 use topcoat::{
     Result,
@@ -79,7 +78,6 @@ pub async fn navbar() -> Result<impl View> {
                 </div>
             </div>
             <div class="flex flex-row gap-x-4 items-center">
-                <p class="text-sm text-white/90">"v"(VERSION)</p>
                 for social in ME.socials {
                     <a class="text-white hover:text-[#A66AA2] hover:scale-150" href=(social.url) target="_blank" rel="noopener noreferrer">
                         <i class=(social.icon)></i>
