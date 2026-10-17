@@ -218,7 +218,7 @@ pub static PROJECTS: &[ProjectInfo] = &[
         short_desc:   "Client website.",
         long_desc:    None,
         project_type: ProjectType::Website,
-        tech_used:    &["SvelteKit", "Deno", "TypeScript", "Tailwind"],
+        tech_used:    &["Rust", "Topcoat", "Tailwind"],
         repo:         None,
         crate_url:    None,
         npm_url:      None,
