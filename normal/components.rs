@@ -23,6 +23,7 @@ use topcoat::{
 };
 
 use crate::{
+    app::projects::slug,
     icons::{
         lucide,
         simple_icons,
@@ -127,15 +128,20 @@ pub async fn credits() -> Result<impl View> {
 #[component]
 pub async fn project_card(project: &'static ProjectInfo) -> Result<impl View> {
     Ok(view! {
-        <div class="border border-fg p-4 hover:bg-purple-light transition-scale hover:scale-105 md:hover:scale-110 duration-100 relative hover:z-10">
+        <div class="group relative border border-fg p-4 hover:bg-purple-light transition-scale hover:scale-105 md:hover:scale-110 duration-100 hover:z-10 flex flex-col">
+            <a
+                class="absolute inset-0 z-10"
+                href=(href!(slug::page, slug::Slug(project.clean_name())))
+                aria-label=(format!("Open {}", project.name))
+            ></a>
             <div class="flex justify-between items-start mb-2">
                 <h3 class="font-semibold text-fg">(project.name)</h3>
                 <span class="text-xs px-2 py-1 bg-green-light text-fg">(project.project_type.as_str())</span>
             </div>
             <p class="text-sm text-fg opacity-80 mb-3">(project.short_desc)</p>
-            <div class="flex justify-between items-center">
+            <div class="flex justify-between items-center mt-auto">
                 <span class="text-xs text-fg opacity-60">(project.tech_used_str())</span>
-                <div class="flex gap-2">
+                <div class="relative z-20 flex gap-2">
                     if let Some(url) = project.github_url() {
                         <a class="text-fg hover:opacity-70" href=(url) target="_blank" rel="noopener noreferrer">
                             icon(data: simple_icons::GITHUB, label: "GitHub")
@@ -163,6 +169,7 @@ pub async fn project_card(project: &'static ProjectInfo) -> Result<impl View> {
                     }
                 </div>
             </div>
+            <span class="mt-3 text-xs text-fg opacity-0 group-hover:opacity-70 group-focus-within:opacity-70 transition-opacity duration-100">"View details →"</span>
         </div>
     })
 }

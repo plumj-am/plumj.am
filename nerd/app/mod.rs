@@ -98,7 +98,7 @@ async fn shell(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>"PlumJam — nerd"</title>
+                <title>"PlumJam -- nerd"</title>
                 dev::script()
                 font::link(font: FONT)
                 <link rel="icon" href="/assets/favicon.ico">

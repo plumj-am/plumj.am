@@ -125,7 +125,7 @@ async fn shell(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
                                 (StatusCode::NOT_FOUND)
                                 <div class="w-full py-16 px-4 lg:px-0">
                                     <h1 class="text-3xl font-bold mb-3">"Page not found"</h1>
-                                    <p class="opacity-70">"404 — this page does not exist."</p>
+                                    <p class="opacity-70">"404 -- this page does not exist."</p>
                                 </div>
                             })
                         },
