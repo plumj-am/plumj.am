@@ -28,7 +28,7 @@ let
 
   site = { name, ... }: {
     options = {
-      enable = mkEnableOption "the PlumJam `${name}` site";
+      enable = mkEnableOption "the plumjam `${name}` site";
 
       package = mkPackageOption pkgs name { default = null; };
 
@@ -87,7 +87,7 @@ in
     sites = mkOption {
       type = attrsOf (submodule site);
       default = { };
-      description = "PlumJam sites to run, keyed by name.";
+      description = "plumjam sites to run, keyed by name.";
     };
   };
 
@@ -100,7 +100,7 @@ in
     ];
 
     users.users.${cfg.user} = {
-      description = "PlumJam website service user";
+      description = "plumjam website service user";
       inherit (cfg) group;
       isSystemUser = true;
     };
@@ -113,7 +113,7 @@ in
           if site.assetsDir != null then site.assetsDir else "${site.package}/share/${name}/assets";
       in
       nameValuePair "plumjam-website-${name}" {
-        description = "PlumJam ${name} site";
+        description = "plumjam ${name} site";
         wantedBy = [ "multi-user.target" ];
         after = [ "network.target" ];
 

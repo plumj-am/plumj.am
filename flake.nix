@@ -1,5 +1,5 @@
 {
-  description = "PlumJam's Website Nix Flake";
+  description = "plumjam's Website Nix Flake";
 
   nixConfig = {
     builders-use-substitutes = true;
