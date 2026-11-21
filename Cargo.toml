@@ -15,9 +15,19 @@ version    = "0.0.1"
 libs.path = "libs"
 
 pulldown-cmark = { default-features = false, features = [ "html" ], version = "0.13.0" }
-serde_yaml_bw  = "2.4.0"
-tokio          = { features = [ "macros", "rt-multi-thread" ], version = "1.51.1" }
-topcoat        = { features = [ "fs", "font-fontsource", "icon-iconify", "tailwind" ], version = "0.10.0" }
+serde_yaml_bw = { default-features = false, version = "2.4.0" }
+tokio = { default-features = false, features = [ "macros", "rt-multi-thread" ], version = "1.51.1" }
+topcoat = { default-features = false, features = [
+  "cookie",
+  "discover",
+  "font-fontsource",
+  "fs",
+  "icon-iconify",
+  "router",
+  "serve",
+  "tailwind",
+  "view",
+], version = "0.10.0" }
 
 [workspace.lints.clippy]
 pedantic    = { level = "warn", priority = -1 }
