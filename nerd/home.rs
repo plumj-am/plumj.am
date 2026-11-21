@@ -1,12 +1,8 @@
-//! The home "file": profile on the left, projects on the right.
+//! The home "file".
 
-use libs::data::{
-    ME,
-    PROJECTS,
-};
+use libs::data::ME;
 use topcoat::{
     Result,
-    router::href,
     view::{
         View,
         component,
@@ -15,7 +11,6 @@ use topcoat::{
 };
 
 use crate::{
-    app::project,
     components::copy_email_button,
     lines::{
         LineType,
@@ -35,7 +30,6 @@ pub async fn home_page() -> Result<impl View> {
             line_numbers(max_lines: 70)
             <div class="flex flex-col lg:flex-row justify-between w-full">
                 profile()
-                projects()
             </div>
         </div>
     })
@@ -103,72 +97,6 @@ pub async fn profile() -> Result<impl View> {
                 }
             </div>
             line()
-        </div>
-    })
-}
-
-/// The right column: the project list.
-#[component]
-pub async fn projects() -> Result<impl View> {
-    Ok(view! {
-        <div class="text-xl mr-1">
-            line(type_of: LineType::H1, text: format!("Projects ({})", PROJECTS.len()), classes: "w-fit")
-            line()
-            <div class="text-left text-white flex flex-col gap-4">
-                for project_info in PROJECTS {
-                    <div class="group text-white w-xl border-1 border-white rounded-md pt-5 px-4 pb-3 hover:bg-[#3C2240] hover:scale-110 relative">
-                        <a
-                            class="block hover:cursor-pointer"
-                            href=(href!(project::page, project::Name(project_info.clean_name())))
-                        >
-                            <div class="flex flex-row justify-between border-b-1 border-white/20">
-                                <span class="pb-2">
-                                    (project_info.name)
-                                    " "
-                                    <span class="opacity-0 group-hover:opacity-100 text-[#F2EEEB]/80">"-- "(project_info.short_desc)</span>
-                                </span>
-                                <span class="text-white/60 text-lg">"["(project_info.project_type.as_str())"]"</span>
-                            </div>
-                            <div class="flex flex-row justify-between items-end">
-                                <span class="pt-2 text-sm text-white/60">(project_info.tech_used_str())</span>
-                            </div>
-                        </a>
-                        <div class="absolute bottom-3 right-4 flex gap-2 items-center">
-                            match project_info.github_url() {
-                                Some(url) => {
-                                    <a class="opacity-80 hover:opacity-100" href=(url) target="_blank" rel="noopener noreferrer">
-                                        <i class="fa-brands fa-github text-white text-lg"></i>
-                                    </a>
-                                },
-                                None => "",
-                            }
-                            match project_info.forgejo_url() {
-                                Some(url) => {
-                                    <a class="opacity-80 hover:opacity-100" href=(url) target="_blank" rel="noopener noreferrer">
-                                        <i class="fa-brands fa-git-alt text-white text-lg"></i>
-                                    </a>
-                                },
-                                None => "",
-                            }
-                            if let Some(url) = project_info.npm_url {
-                                <a class="opacity-80 hover:opacity-100" href=(url) target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-brands fa-npm text-white text-lg"></i>
-                                </a>
-                            }
-                            if let Some(url) = project_info.crate_url {
-                                <a class="opacity-80 hover:opacity-100" href=(url) target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-brands fa-rust text-white text-lg"></i>
-                                </a>
-                            }
-                            if let Some(url) = project_info.site_url {
-                                <a class="opacity-80 hover:opacity-100" href=(url) target="_blank" rel="noopener noreferrer">
-                                    <i class="fa fa-globe text-white text-lg"></i>
-                                </a>
-                            }
-                        </div>
-                    </div>
-                }
-            </div>
         </div>
     })
 }

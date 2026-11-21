@@ -1,10 +1,7 @@
 //! The editor chrome: the fixed navbar, the vim-style statusline, and the
 //! copy-email button.
 
-use libs::data::{
-    ME,
-    PROJECTS,
-};
+use libs::data::ME;
 use topcoat::{
     Result,
     router::href,
@@ -16,42 +13,6 @@ use topcoat::{
 };
 
 use crate::keys::KEYMAPS;
-
-/// The filename and filetype the statusline shows for a request path.
-#[must_use]
-pub fn file_info(path: &str) -> (String, String) {
-    let Some(name) = path
-        .strip_prefix("/project/")
-        .and_then(|rest| rest.split('/').next())
-    else {
-        return ("portfolio/main.rs".to_owned(), "rust".to_owned());
-    };
-
-    let tech = PROJECTS
-        .iter()
-        .find(|project| project.clean_name() == name)
-        .map_or("rust", |project| project.main_tech_used())
-        .to_lowercase();
-
-    let extension = match tech.as_str() {
-        "rust" => "rs",
-        "c++" => "cpp",
-        "sveltekit" => "svelte",
-        "vimscript" => "vim",
-        "nushell" => "nu",
-        _ => &tech,
-    };
-
-    // Strip file extensions from the project name and use underscores.
-    let clean_name = name
-        .replace(['.', '-'], "_")
-        .replace("_nvim", "")
-        .replace("_vim", "")
-        .replace("_rs", "")
-        .replace("_github_io", "");
-
-    (format!("portfolio/{clean_name}.{extension}"), tech)
-}
 
 /// The top bar: the home shortcut, the keymap hints and the social links.
 #[component]
@@ -118,7 +79,7 @@ pub async fn footer(filename: String, filetype: String) -> Result<impl View> {
             <div class="flex-grow"></div>
             // file type and position + copyright
             <div class="flex items-center">
-                <div class="text-white/30 text-xs mr-2">"Copyright © 2025-present - PlumJam <git@plumj.am>"</div>
+                <div class="text-white/30 text-xs mr-2">"Copyright © 2025-present - plumjam <git@plumj.am>"</div>
                 <div class="bg-[#3C2240] text-[#F2EEEB] px-3 flex items-center">
                     if icon.starts_with("nu") {
                         <span class="flex items-center">

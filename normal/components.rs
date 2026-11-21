@@ -1,9 +1,6 @@
 //! Views shared across pages.
 
-use libs::data::{
-    ME,
-    ProjectInfo,
-};
+use libs::data::ME;
 use topcoat::{
     Result,
     context::Cx,
@@ -13,6 +10,7 @@ use topcoat::{
         request,
     },
     view::{
+        Child,
         StaticClass,
         View,
         class,
@@ -22,11 +20,7 @@ use topcoat::{
 };
 
 use crate::{
-    app::projects::slug,
-    icons::{
-        lucide,
-        simple_icons,
-    },
+    icons::lucide,
     theme::switcher,
 };
 
@@ -49,7 +43,6 @@ const NAV_ACTIVE: StaticClass = class!(
 pub async fn navbar(cx: &Cx) -> Result<impl View> {
     let path = request::uri(cx).path().to_owned();
     let on_home = path == "/";
-    let on_projects = path.starts_with("/projects");
     let on_blog = path.starts_with("/blog");
     let on_contact = path.starts_with("/contact");
 
@@ -59,11 +52,11 @@ pub async fn navbar(cx: &Cx) -> Result<impl View> {
                 <a href=(href!(crate::app::home)) class=(class!(NAV_ITEM, NAV_ACTIVE if on_home))>
                     <p class=(class!("transition-scale duration-100", "sm:scale-150" if on_home else "sm:group-hover:scale-150"))>"HOME"</p>
                 </a>
-                <a href=(href!(crate::app::projects::page)) class=(class!(NAV_ITEM, NAV_ACTIVE if on_projects))>
-                    <p class=(class!("transition-scale duration-100", "sm:scale-150" if on_projects else "sm:group-hover:scale-150"))>"PROJECTS"</p>
-                </a>
                 <a href=(href!(crate::app::blog::page)) class=(class!(NAV_ITEM, NAV_ACTIVE if on_blog))>
                     <p class=(class!("transition-scale duration-100", "sm:scale-150" if on_blog else "sm:group-hover:scale-150"))>"BLOG"</p>
+                </a>
+                <a href="https://github.com/plumj-am" target="_blank" rel="noopener noreferrer" class=(class!(NAV_ITEM))>
+                    <p class=(class!("transition-scale duration-100 sm:group-hover:scale-150"))>"GITHUB"</p>
                 </a>
                 <a href=(href!(crate::app::contact::page)) class=(class!(NAV_ITEM, NAV_ACTIVE if on_contact))>
                     <p class=(class!("transition-scale duration-100", "sm:scale-150" if on_contact else "sm:group-hover:scale-150"))>"CONTACT"</p>
@@ -83,12 +76,50 @@ pub async fn footer() -> Result<impl View> {
         <div class="relative group flex items-center justify-center h-18 sm:h-8 border-t-1 border-x-1 border-fg w-full max-w-5xl mx-auto">
             <p class="sm:text-xs flex flex-col sm:flex-row items-center">
                 <span class="md:group-hover:translate-x-[-20px] transition-translate duration-300">"Copyright © 2025-present"</span>
-                <img class="h-4 px-2 md:group-hover:scale-500 md:group-hover:translate-y-[-40px] transition-translate-y duration-300 animate-bounce" src=(LOGO) alt="PlumJam">
+                <img class="h-4 px-2 md:group-hover:scale-500 md:group-hover:translate-y-[-40px] transition-translate-y duration-300 animate-bounce" src=(LOGO) alt="plumjam">
                 <span class="md:group-hover:translate-x-[20px] transition-translate duration-300">
-                    <span class="text-purple-light pr-2">"PlumJam"</span>
+                    <span class="text-purple-light pr-2">"plumjam"</span>
                     "<git@plumj.am>"
                 </span>
             </p>
+        </div>
+    })
+}
+
+/// The frame shared by the home, contact, and blog pages.
+#[component]
+pub async fn page_template(
+    /// The page heading.
+    title: &str,
+    /// Whether to show the site logo above the heading.
+    logo: bool,
+    /// Whether to show the email address and its copy button.
+    email: bool,
+    /// The page-specific content below the heading.
+    #[into]
+    #[default]
+    child: Child<'_>,
+) -> Result<impl View> {
+    let mailto = format!("mailto:{}", ME.email);
+
+    Ok(view! {
+        <div class="flex w-full flex-col gap-8 py-6 items-center">
+            <div class="flex flex-col gap-6">
+                <div class="text-center">
+                    if logo {
+                        <img class="w-32 mx-auto mt-2 mb-4 hover:scale-120 transition-all duration-300" src=(LOGO) alt="plumjam">
+                    }
+                    <h1 class="text-3xl font-bold mb-2 text-purple-light">(title)</h1>
+                    if email {
+                        <p class="text-fg opacity-70 mb-4">
+                            <a class="hover:opacity-100 transition-opacity" href=(mailto)>(ME.email)</a>
+                            copy_email_button()
+                        </p>
+                    }
+                    <hr class="opacity-10">
+                </div>
+                (child)
+            </div>
         </div>
     })
 }
@@ -118,56 +149,6 @@ pub async fn credits() -> Result<impl View> {
                     <a class="ml-2 hover:text-purple-light opacity-80 hover:opacity-100" href="https://matrix.to/#/@plumjam:plumj.am">"@plumjam:plumj.am"</a>
                 </p>
             </p>
-        </div>
-    })
-}
-
-/// A project card with its type, description, tech, and repository links.
-#[component]
-pub async fn project_card(project: &'static ProjectInfo) -> Result<impl View> {
-    Ok(view! {
-        <div class="group relative border border-fg p-4 hover:bg-purple-light transition-scale hover:scale-105 md:hover:scale-110 duration-100 hover:z-10 flex flex-col">
-            <a
-                class="absolute inset-0 z-10"
-                href=(href!(slug::page, slug::Slug(project.clean_name())))
-                aria-label=(format!("Open {}", project.name))
-            ></a>
-            <div class="flex justify-between items-start mb-2">
-                <h3 class="font-semibold text-fg">(project.name)</h3>
-                <span class="text-xs px-2 py-1 bg-green-light text-fg">(project.project_type.as_str())</span>
-            </div>
-            <p class="text-sm text-fg opacity-80 mb-3">(project.short_desc)</p>
-            <div class="flex justify-between items-center mt-auto">
-                <span class="text-xs text-fg opacity-60">(project.tech_used_str())</span>
-                <div class="relative z-20 flex gap-2">
-                    if let Some(url) = project.github_url() {
-                        <a class="text-fg hover:opacity-70" href=(url) target="_blank" rel="noopener noreferrer">
-                            icon(data: simple_icons::GITHUB, label: "GitHub")
-                        </a>
-                    }
-                    if let Some(url) = project.forgejo_url() {
-                        <a class="text-fg hover:opacity-70" href=(url) target="_blank" rel="noopener noreferrer">
-                            icon(data: simple_icons::FORGEJO, label: "Forgejo")
-                        </a>
-                    }
-                    if let Some(url) = project.npm_url {
-                        <a class="text-fg hover:opacity-70" href=(url) target="_blank" rel="noopener noreferrer">
-                            icon(data: simple_icons::NPM, label: "npm")
-                        </a>
-                    }
-                    if let Some(url) = project.crate_url {
-                        <a class="text-fg hover:opacity-70" href=(url) target="_blank" rel="noopener noreferrer">
-                            icon(data: simple_icons::RUST, label: "crates.io")
-                        </a>
-                    }
-                    if let Some(url) = project.site_url {
-                        <a class="text-fg hover:opacity-70" href=(url) target="_blank" rel="noopener noreferrer">
-                            icon(data: lucide::GLOBE, label: "Website")
-                        </a>
-                    }
-                </div>
-            </div>
-            <span class="mt-3 text-xs text-fg opacity-0 group-hover:opacity-70 group-focus-within:opacity-70 transition-opacity duration-100">"View details →"</span>
         </div>
     })
 }

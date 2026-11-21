@@ -2,6 +2,10 @@
 
 A personal website built with [Topcoat](https://github.com/tokio-rs/topcoat).
 
+- [`normal/`](./normal): The normal website
+- [`nerd/`](./nerd): NeoVim inspired website [offline]
+- [`libs/`](./libs): Shared data and hacks
+
 ## Contributing
 
 Open an issue if you face any problems.

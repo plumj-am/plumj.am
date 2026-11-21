@@ -1,7 +1,5 @@
 //! Routes and the editor frame.
 
-pub mod project;
-
 use std::{
     env,
     path::{
@@ -31,7 +29,6 @@ use topcoat::{
         module_router,
         not_found,
         page,
-        request,
         route,
     },
     view::{
@@ -44,7 +41,6 @@ use topcoat::{
 
 use crate::{
     components::{
-        file_info,
         footer,
         navbar,
     },
@@ -90,15 +86,13 @@ not_found!();
 /// The editor frame wrapping every page.
 #[layout]
 async fn shell(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
-    let (filename, filetype) = file_info(request::uri(cx).path());
-
     Ok(view! {
         <!DOCTYPE html>
         <html>
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>"PlumJam -- nerd"</title>
+                <title>"plumjam -- nerd"</title>
                 dev::script()
                 font::link(font: FONT)
                 <link rel="icon" href="/assets/favicon.ico">
@@ -125,7 +119,7 @@ async fn shell(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
                                 (slot)
                             )
                         </main>
-                        footer(filename: filename, filetype: filetype)
+                        footer(filename: "main".to_owned(), filetype: "rs".to_owned())
                     </div>
                 </div>
                 <script>(Unescaped::new_unchecked(keys::behaviour()))</script>

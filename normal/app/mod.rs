@@ -2,7 +2,6 @@
 
 pub mod blog;
 pub mod contact;
-pub mod projects;
 
 use std::{
     env,
@@ -12,10 +11,7 @@ use std::{
     },
 };
 
-use libs::data::{
-    ME,
-    PROJECTS,
-};
+use libs::data::ME;
 use topcoat::{
     Result,
     context::Cx,
@@ -52,11 +48,9 @@ use topcoat::{
 use crate::{
     behaviour,
     components::{
-        LOGO,
-        copy_email_button,
         footer,
         navbar,
-        project_card,
+        page_template,
     },
     icons::simple_icons,
     theme,
@@ -107,7 +101,7 @@ async fn shell(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>"PlumJam"</title>
+                <title>"plumjam"</title>
                 dev::script()
                 font::link(font: FONT)
                 <link rel="icon" href="/assets/favicon.ico">
@@ -139,75 +133,56 @@ async fn shell(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
     })
 }
 
-/// The home page: a profile column next to a project teaser.
 #[page]
 pub async fn home() -> Result<impl View> {
     let learning = ME.learning_langs.join(", ");
-    let mailto = format!("mailto:{}", ME.email);
 
-    Ok(view! {
-        <div class="flex w-full flex-col lg:flex-row gap-8 py-6 items-center lg:items-start">
-            <div class="flex flex-col gap-6 lg:w-1/2">
-                <div class="text-center lg:text-left">
-                    <img class="w-32 mx-auto lg:mx-0 mt-2 mb-4 hover:scale-120 transition-all duration-300" src=(LOGO) alt="PlumJam">
-                    <h1 class="text-3xl font-bold mb-2 text-purple-light">(ME.name)</h1>
-                    <p class="text-fg opacity-70 mb-4">
-                        <a class="hover:opacity-100 transition-opacity" href=(mailto)>(ME.email)</a>
-                        copy_email_button()
-                    </p>
-                    <hr class="opacity-10">
-                    <div class="px-2 md:px-0 max-w-prose">
-                        <p class="text-fg mt-4">"Self-taught software developer since 2024."</p>
-                        <p class="text-fg mt-4">"Trying to shift my focus away from the web dev world..."</p>
-                        <p class="text-fg mt-4">"Currently enjoying and learning: "(learning)"."</p>
-                        <p class="text-fg mt-4 mb-4">"If you're looking for help with a project or a new teammate, shoot me an email! :]"</p>
-                    </div>
-                    <hr class="opacity-10">
-                </div>
-
-                <div class="flex flex-wrap gap-8 sm:gap-32 px-2 md:px-0 mx-auto lg:mx-0">
-                    <div>
-                        <h3 class="font-semibold mb-2 text-fg">"Languages"</h3>
-                        <ul class="text-sm text-fg opacity-80 space-y-1">
-                            for lang in ME.langs {
-                                <li>"• "(lang)</li>
-                            }
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold mb-2 text-fg">"Frameworks"</h3>
-                        <ul class="text-sm text-fg opacity-80 space-y-1">
-                            for framework in ME.frameworks {
-                                <li>"• "(framework)</li>
-                            }
-                        </ul>
-                    </div>
-                </div>
-                <hr class="opacity-10">
-                <div class="flex gap-4 justify-center lg:justify-start">
-                    for social in ME.socials {
-                        <a class="group flex items-center text-fg hover:text-purple-light transition-all duration-100 overflow-hidden p-1" href=(social.url) target="_blank" rel="noopener noreferrer">
-                            match social.name {
-                                "GitHub" => icon(data: simple_icons::GITHUB, label: "GitHub"),
-                                "Forgejo" => icon(data: simple_icons::FORGEJO, label: "Forgejo"),
-                                "Xitter" => icon(data: simple_icons::X, label: "X"),
-                                "Matrix" => icon(data: simple_icons::MATRIX, label: "Matrix"),
-                                _ => "",
-                            }
-                            <span class="ml-2 hidden sm:flex transition-all duration-100 whitespace-nowrap">(social.name)</span>
-                        </a>
-                    }
-                </div>
+    let body = view! {
+        <div class="text-center">
+            <div class="px-2 md:px-0 max-w-prose mx-auto">
+                <p class="text-fg">"Self-taught software developer since 2024."</p>
+                <p class="text-fg mt-4">"Trying to shift my focus away from the web dev world..."</p>
+                <p class="text-fg mt-4">"Currently enjoying and learning: "(learning)"."</p>
+                <p class="text-fg mt-4 mb-6">"If you're looking for help with a project or a new teammate, shoot me an email! :]"</p>
             </div>
-
-            <div class="flex flex-col gap-6 lg:w-1/2 px-4 lg:px-0">
-                <h2 class="text-2xl font-bold text-fg">"Projects (5/"(PROJECTS.len())")"</h2>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                    for project in PROJECTS.iter().take(5) {
-                        project_card(project: project)
+            <hr class="opacity-10">
+        </div>
+        <div class="flex flex-wrap gap-8 sm:gap-32 px-2 mx-auto">
+            <div>
+                <h3 class="font-semibold mb-2 text-fg">"Languages"</h3>
+                <ul class="text-sm text-fg opacity-80 space-y-1">
+                    for lang in ME.langs {
+                        <li>"• "(lang)</li>
                     }
-                </div>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold mb-2 text-fg">"Frameworks"</h3>
+                <ul class="text-sm text-fg opacity-80 space-y-1">
+                    for framework in ME.frameworks {
+                        <li>"• "(framework)</li>
+                    }
+                </ul>
             </div>
         </div>
+        <hr class="opacity-10">
+        <div class="flex gap-4 justify-center">
+            for social in ME.socials {
+                <a class="group flex items-center text-fg hover:text-purple-light transition-all duration-100 overflow-hidden p-1" href=(social.url) target="_blank" rel="noopener noreferrer">
+                    match social.name {
+                        "GitHub" => icon(data: simple_icons::GITHUB, label: "GitHub"),
+                        "Forgejo" => icon(data: simple_icons::FORGEJO, label: "Forgejo"),
+                        "Xitter" => icon(data: simple_icons::X, label: "X"),
+                        "Matrix" => icon(data: simple_icons::MATRIX, label: "Matrix"),
+                        _ => "",
+                    }
+                    <span class="ml-2 hidden sm:flex transition-all duration-100 whitespace-nowrap">(social.name)</span>
+                </a>
+            }
+        </div>
+    };
+
+    Ok(view! {
+        page_template(title: ME.name, logo: true, email: true, (body))
     })
 }
