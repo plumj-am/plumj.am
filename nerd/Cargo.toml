@@ -19,4 +19,4 @@ tokio.workspace   = true
 topcoat.workspace = true
 
 [build-dependencies]
-topcoat = { default-features = false, features = [ "tailwind" ], version = "0.10.0" }
+topcoat.workspace = true

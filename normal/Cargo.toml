@@ -21,7 +21,4 @@ tokio.workspace          = true
 topcoat.workspace        = true
 
 [build-dependencies]
-topcoat = { default-features = false, features = [
-  "icon-iconify",
-  "tailwind",
-], version = "0.10.0" }
+topcoat.workspace = true
