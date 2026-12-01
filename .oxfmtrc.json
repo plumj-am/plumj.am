@@ -1,0 +1,9 @@
+{
+	"ignorePatterns": ["*.toml", "*.nix", "*.rs", "**/partials/*.html", "**/pages/*.html", "**/templates/*.html"],
+	"bracketSameLine": true,
+	"printWidth": 100,
+	"proseWrap": "always",
+	"semi": true,
+	"tabWidth": 3,
+	"useTabs": true
+}

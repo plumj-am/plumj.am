@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
 
-/* Scan the crate's Rust sources for the classes they use. */
-@source "./**/*.rs";
+/* Scan the static pages for the classes they use. */
+@source "./generated/**/*.html";
 
 @theme {
 	--default-font-family: "JetBrains Mono", sans-serif;

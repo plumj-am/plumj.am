@@ -1,0 +1,29 @@
+<!doctype html>
+<html data-theme="auto">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>plumjam</title>
+		<script>
+			document.documentElement.dataset.theme = (document.cookie.match(
+				/(?:^|; )theme=(auto|light|dark)/,
+			) || [0, "auto"])[1];
+		</script>
+		<link
+			rel="preload"
+			href="/fonts/jetbrains-mono-latin-400-italic.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="true" />
+		<link
+			rel="preload"
+			href="/fonts/jetbrains-mono-latin-400-normal.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="true" />
+		<link rel="stylesheet" href="/fonts.css" />
+		<link rel="icon" href="/assets/favicon.ico" />
+		<link rel="stylesheet" href="/tailwind.css" />
+	</head>
+	<body class="min-h-screen flex flex-col min-w-full"></body>
+</html>

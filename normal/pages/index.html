@@ -1,0 +1,154 @@
+---
+active: "home"
+---
+
+<main class="flex flex-col grow max-w-5xl w-full mx-auto">
+	<div class="flex w-full flex-col gap-8 py-6 items-center">
+		<div class="flex flex-col gap-6">
+			<div class="text-center">
+				<img
+					class="w-32 mx-auto mt-2 mb-4 hover:scale-120 transition-all duration-300"
+					src="/assets/plumjam-nobg.png"
+					alt="plumjam" />
+				<h1 class="text-3xl font-bold mb-2 text-purple-light">plumjam</h1>
+				<p class="text-fg opacity-70 mb-4">
+					<a class="hover:opacity-100 transition-opacity" href="mailto:contact@plumj.am"
+						>contact@plumj.am</a
+					><button
+						id="copy-email"
+						data-email="contact@plumj.am"
+						class="hover:cursor-pointer text-gray-500 hover:text-gray-700 transition-colors ml-2"
+						title="Copy email address">
+						<svg
+							viewBox="0 0 24 24"
+							style="vertical-align: -0.125em"
+							aria-label="Copy"
+							height="1em"
+							role="img"
+							width="1em">
+							<g
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2">
+								<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+								<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+							</g>
+						</svg>
+					</button>
+				</p>
+				<hr class="opacity-10" />
+			</div>
+			<div class="text-center">
+				<div class="px-2 md:px-0 max-w-prose mx-auto">
+					<p class="text-fg">Self-taught software developer since 2024.</p>
+					<p class="text-fg mt-4">Trying to shift my focus away from the web dev world...</p>
+					<p class="text-fg mt-4">Currently enjoying and learning: Haskell, fasm.</p>
+					<p class="text-fg mt-4 mb-6">
+						If you're looking for help with a project or a new teammate, shoot me an email! :]
+					</p>
+				</div>
+				<hr class="opacity-10" />
+			</div>
+			<div class="flex flex-wrap gap-8 sm:gap-32 px-2 mx-auto">
+				<div>
+					<h3 class="font-semibold mb-2 text-fg">Languages</h3>
+					<ul class="text-sm text-fg opacity-80 space-y-1">
+						<li>• Rust</li>
+						<li>• Nix</li>
+						<li>• TypeScript</li>
+						<li>• Svelte</li>
+						<li>• Go</li>
+					</ul>
+				</div>
+				<div>
+					<h3 class="font-semibold mb-2 text-fg">Frameworks</h3>
+					<ul class="text-sm text-fg opacity-80 space-y-1">
+						<li>• Rust: Topcoat, Dioxus, Axum, Poem</li>
+						<li>• Nix: Dendritic, flake-parts</li>
+						<li>• Go: Chi</li>
+						<li>• TypeScript: Astro, Next.js</li>
+						<li>• Svelte: SvelteKit</li>
+					</ul>
+				</div>
+			</div>
+			<hr class="opacity-10" />
+			<div class="flex gap-4 justify-center">
+				<a
+					class="group flex items-center text-fg hover:text-purple-light transition-all duration-100 overflow-hidden p-1"
+					href="https://github.com/plumj-am"
+					target="_blank"
+					rel="noopener noreferrer"
+					><svg
+						width="1em"
+						viewBox="0 0 24 24"
+						role="img"
+						aria-label="GitHub"
+						style="vertical-align: -0.125em"
+						height="1em">
+						<path
+							fill="currentColor"
+							d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg
+					><span class="ml-2 hidden sm:flex transition-all duration-100 whitespace-nowrap"
+						>GitHub</span
+					></a
+				><a
+					class="group flex items-center text-fg hover:text-purple-light transition-all duration-100 overflow-hidden p-1"
+					href="https://git.plumj.am/plumjam"
+					target="_blank"
+					rel="noopener noreferrer"
+					><svg
+						width="1em"
+						style="vertical-align: -0.125em"
+						role="img"
+						aria-label="Forgejo"
+						height="1em"
+						viewBox="0 0 24 24">
+						<path
+							fill="currentColor"
+							d="M16.777 0a2.9 2.9 0 1 1-2.529 4.322H12.91a4.266 4.266 0 0 0-4.265 4.195v2.118a7.08 7.08 0 0 1 4.147-1.42l.118-.002h1.338a2.9 2.9 0 0 1 5.43 1.422a2.9 2.9 0 0 1-5.43 1.422H12.91a4.266 4.266 0 0 0-4.265 4.195v2.319A2.9 2.9 0 0 1 7.222 24A2.9 2.9 0 0 1 5.8 18.57V8.589a7.11 7.11 0 0 1 6.991-7.108l.118-.001h1.338A2.9 2.9 0 0 1 16.778 0M7.223 19.905a1.194 1.194 0 1 0 0 2.389a1.194 1.194 0 0 0 0-2.389m9.554-10.464a1.194 1.194 0 1 0 0 2.389a1.194 1.194 0 0 0 0-2.39m0-7.735a1.194 1.194 0 1 0 0 2.389a1.194 1.194 0 0 0 0-2.389" /></svg
+					><span class="ml-2 hidden sm:flex transition-all duration-100 whitespace-nowrap"
+						>Forgejo</span
+					></a
+				><a
+					class="group flex items-center text-fg hover:text-purple-light transition-all duration-100 overflow-hidden p-1"
+					href="https://x.com/plumj_am"
+					target="_blank"
+					rel="noopener noreferrer"
+					><svg
+						height="1em"
+						viewBox="0 0 24 24"
+						width="1em"
+						style="vertical-align: -0.125em"
+						role="img"
+						aria-label="X">
+						<path
+							fill="currentColor"
+							d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z" /></svg
+					><span class="ml-2 hidden sm:flex transition-all duration-100 whitespace-nowrap"
+						>Xitter</span
+					></a
+				><a
+					class="group flex items-center text-fg hover:text-purple-light transition-all duration-100 overflow-hidden p-1"
+					href="https://matrix.to/#/@plumjam:plumj.am"
+					target="_blank"
+					rel="noopener noreferrer"
+					><svg
+						style="vertical-align: -0.125em"
+						aria-label="Matrix"
+						viewBox="0 0 24 24"
+						role="img"
+						width="1em"
+						height="1em">
+						<path
+							fill="currentColor"
+							d="M.632.55v22.9H2.28V24H0V0h2.28v.55zm7.043 7.26v1.157h.033a3.3 3.3 0 0 1 1.117-1.024c.433-.245.936-.365 1.5-.365q.81.002 1.481.314c.448.208.785.582 1.02 1.108q.382-.562 1.034-.992q.651-.43 1.546-.43q.679 0 1.26.167c.388.11.716.286.993.53c.276.245.489.559.646.951q.229.587.23 1.417v5.728h-2.349V11.52q0-.43-.032-.812a1.8 1.8 0 0 0-.18-.66a1.1 1.1 0 0 0-.438-.448q-.292-.165-.785-.166q-.498 0-.803.189a1.4 1.4 0 0 0-.48.499a2 2 0 0 0-.231.696a6 6 0 0 0-.06.785v4.768h-2.35v-4.8q.002-.38-.018-.752a2.1 2.1 0 0 0-.143-.688a1.05 1.05 0 0 0-.415-.503c-.194-.125-.476-.19-.854-.19q-.168 0-.439.074c-.18.051-.36.143-.53.282a1.64 1.64 0 0 0-.439.595q-.18.39-.18 1.02v4.966H5.46V7.81zm15.693 15.64V.55H21.72V0H24v24h-2.28v-.55z" /></svg
+					><span class="ml-2 hidden sm:flex transition-all duration-100 whitespace-nowrap"
+						>Matrix</span
+					></a
+				>
+			</div>
+		</div>
+	</div>
+</main>

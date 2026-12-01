@@ -1,5 +1,5 @@
 [workspace]
-members  = [ "libs", "nerd", "normal" ]
+members  = [ "libs", "nerd" ]
 resolver = "3"
 
 metadata.crane.name = "plumjam"
@@ -14,8 +14,6 @@ version    = "0.0.1"
 [workspace.dependencies]
 libs.path = "libs"
 
-pulldown-cmark = { default-features = false, features = [ "html" ], version = "0.13.0" }
-serde_yaml_bw = { default-features = false, version = "2.4.0" }
 tokio = { default-features = false, features = [ "macros", "rt-multi-thread" ], version = "1.51.1" }
 topcoat = { default-features = false, features = [
   "cookie",

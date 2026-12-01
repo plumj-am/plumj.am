@@ -39,6 +39,17 @@
     let
       inherit (nixpkgs) lib;
 
+      inherit (lib.attrsets)
+        genAttrs
+        mapAttrs
+        mapAttrs'
+        nameValuePair
+        ;
+      inherit (lib.lists) singleton;
+      inherit (lib.meta) getExe;
+      inherit (lib.modules) mkDefault;
+      inherit (lib.sources) sourceFilesBySuffices;
+
       systems = [
         "aarch64-darwin"
         "aarch64-linux"
@@ -54,9 +65,6 @@
         let
 
           pkgs = import nixpkgs { inherit system; };
-
-          tailwindcss = pkgs.tailwindcss_4;
-          tailwindCli = "${tailwindcss}/bin/tailwindcss";
 
           # `nixpkgs` provides rustc >= 1.98, which Topcoat requires. rustfmt
           # comes from fenix's nightly because `.rustfmt.toml` uses unstable
@@ -83,21 +91,14 @@
           cargoArtifacts = craneLib.buildDepsOnly (
             commonArgs
             // {
-              cargoExtraArgs = "--package libs --package normal --package nerd";
+              cargoExtraArgs = "--package libs --package nerd";
             }
           );
 
-          # Topcoat's build script stages Iconify sets; give it a writable cache
-          # holding the committed set files instead of the read-only source tree.
           # `TAILWIND_CLI` keeps the Tailwind build offline.
           frontendEnv = {
-            nativeBuildInputs = [ tailwindcss ];
-            TAILWIND_CLI = tailwindCli;
-            preBuild = ''
-              export TOPCOAT_ICON_CACHE="$TMPDIR/topcoat-icon-cache"
-              mkdir -p "$TOPCOAT_ICON_CACHE"
-              cp ${./normal/icons}/*.json "$TOPCOAT_ICON_CACHE"/
-            '';
+            nativeBuildInputs = singleton pkgs.tailwindcss_4;
+            TAILWIND_CLI = getExe pkgs.tailwindcss_4;
           };
 
           fileSetForCrate =
@@ -108,12 +109,7 @@
                 ./Cargo.toml
                 ./Cargo.lock
                 (craneLib.fileset.commonCargoSources ./libs)
-                (craneLib.fileset.commonCargoSources ./normal)
                 (craneLib.fileset.commonCargoSources ./nerd)
-                ./normal/input.css
-                ./normal/icons
-                ./normal/assets
-                ./normal/posts
                 ./nerd/input.css
                 ./nerd/assets
               ];
@@ -137,8 +133,8 @@
                 # The server serves these from `$out/share/${pname}/assets`,
                 # which the deployment points its `*_ASSETS_DIR` at.
                 postInstall = ''
-                  mkdir -p $out/share/${pname}
-                  cp -r --no-preserve=mode ${./. + "/${pname}/assets"} $out/share/${pname}/assets
+                  mkdir --parents $out/share/${pname}
+                  cp --recursive --no-preserve=mode ${./. + "/${pname}/assets"} $out/share/${pname}/assets
                 '';
               }
             );
@@ -156,54 +152,68 @@
             }
           );
 
-          normal = topcoatApp { pname = "normal"; };
+          # The normal site is plain HTML and CSS. The blog pages are generated
+          # from the Markdown posts, then Tailwind renders the stylesheet
+          # against every page.
+          normal =
+            pkgs.runCommand "normal-site"
+              {
+                nativeBuildInputs = singleton pkgs.cmark-gfm;
+              }
+              ''
+                mkdir --parents $out/share/normal
+                cp --recursive --no-preserve=mode ${./normal}/. $out/share/normal/
+                cd $out/share/normal
+                ${getExe pkgs.nushell} generate.nu
+                ${getExe pkgs.tailwindcss_4} --input input.css --output generated/tailwind.css --minify
+                rm --recursive input.css generate.nu posts pages partials templates assets fonts fonts.css
+                rm --force tailwind.css
+              '';
 
           nerd = topcoatApp { pname = "nerd"; };
         in
         {
-          checks =
-            lib.mapAttrs' (name: value: lib.nameValuePair "package-${name}" value) self.packages.${system}
-            // {
-              rust-clippy = craneLib.cargoClippy (
-                commonArgs
-                // frontendEnv
-                // {
-                  inherit cargoArtifacts;
+          checks = mapAttrs' (name: value: nameValuePair "package-${name}" value) self.packages.${system} // {
+            rust-clippy = craneLib.cargoClippy (
+              commonArgs
+              // frontendEnv
+              // {
+                inherit cargoArtifacts;
 
-                  src = fileSetForCrate ./.;
+                src = fileSetForCrate ./.;
 
-                  cargoClippyExtraArgs = "--all-targets -- --deny warnings";
-                }
-              );
+                cargoClippyExtraArgs = "--all-targets -- --deny warnings";
+              }
+            );
 
-              rust-doc = craneLib.cargoDoc (
-                commonArgs
-                // frontendEnv
-                // {
-                  inherit cargoArtifacts;
+            rust-doc = craneLib.cargoDoc (
+              commonArgs
+              // frontendEnv
+              // {
+                inherit cargoArtifacts;
 
-                  src = fileSetForCrate ./.;
+                src = fileSetForCrate ./.;
 
-                  env.RUSTDOCFLAGS = "--deny warnings";
-                }
-              );
+                env.RUSTDOCFLAGS = "--deny warnings";
+              }
+            );
 
-              rust-fmt = craneLib.cargoFmt {
-                inherit src;
+            rust-fmt = craneLib.cargoFmt {
+              inherit src;
 
-                rustFmtExtraArgs = "--config-path ${./.rustfmt.toml}";
-              };
-
-              toml-fmt = craneLib.taploFmt {
-                src = lib.sources.sourceFilesBySuffices src [ ".toml" ];
-
-                taploExtraArgs = "--config ${./.taplo.toml}";
-              };
-
-              rust-audit = craneLib.cargoAudit {
-                inherit src advisory-db;
-              };
+              rustFmtExtraArgs = "--config-path ${./.rustfmt.toml}";
             };
+
+            toml-fmt = craneLib.taploFmt {
+              src = sourceFilesBySuffices src [ ".toml" ];
+
+              taploExtraArgs = "--config ${./.taplo.toml}";
+            };
+
+            rust-audit = craneLib.cargoAudit {
+              inherit src advisory-db;
+            };
+          };
 
           packages = {
             inherit libs normal nerd;
@@ -212,9 +222,7 @@
 
           apps = {
             libs = mkApp libs;
-            normal = mkApp normal;
             nerd = mkApp nerd;
-            default = mkApp normal;
           };
 
           devShells.default = craneLib.devShell {
@@ -223,25 +231,27 @@
             buildInputs = [
               (pkgs.callPackage ./nix/packages/topcoat-cli.nix { })
 
-              tailwindcss
+              pkgs.tailwindcss_4
+              pkgs.nushell
+              pkgs.cmark-gfm
             ];
 
-            TAILWIND_CLI = tailwindCli;
+            TAILWIND_CLI = getExe pkgs.tailwindcss_4;
           };
         };
 
-      outputsBySystem = lib.genAttrs systems outputsForSystem;
+      outputsBySystem = genAttrs systems outputsForSystem;
     in
     {
-      checks = lib.mapAttrs (_: outputs: outputs.checks) outputsBySystem;
-      packages = lib.mapAttrs (_: outputs: outputs.packages) outputsBySystem;
-      apps = lib.mapAttrs (_: outputs: outputs.apps) outputsBySystem;
-      devShells = lib.mapAttrs (_: outputs: outputs.devShells) outputsBySystem;
+      checks = mapAttrs (_: outputs: outputs.checks) outputsBySystem;
+      packages = mapAttrs (_: outputs: outputs.packages) outputsBySystem;
+      apps = mapAttrs (_: outputs: outputs.apps) outputsBySystem;
+      devShells = mapAttrs (_: outputs: outputs.devShells) outputsBySystem;
     }
     // {
-      # Runs either site as a hardened systemd service:
+      # Runs the Topcoat site as a hardened systemd service. The static
+      # `normal` site is served directly by Ferron instead:
       #
-      #   services.plumjam-website.sites.normal.enable = true;
       #   services.plumjam-website.sites.nerd.enable = true;
       nixosModules.default =
         {
@@ -250,16 +260,12 @@
           ...
         }:
         {
-          imports = [ ./nix/modules/plumjam-website.nix ];
+          imports = singleton ./nix/modules/plumjam-website.nix;
 
           services.plumjam-website.sites = {
-            normal = {
-              package = lib.mkDefault self.packages.${pkgs.system}.normal;
-              port = lib.mkDefault 3000;
-            };
             nerd = {
-              package = lib.mkDefault self.packages.${pkgs.system}.nerd;
-              port = lib.mkDefault 3001;
+              package = mkDefault self.packages.${pkgs.system}.nerd;
+              port = mkDefault 3001;
             };
           };
         };

@@ -2,6 +2,10 @@
 target/
 docs/
 
+# Generated site
+normal/generated/
+normal/tailwind.css
+
 # Direnv
 .direnv/
 .envrc

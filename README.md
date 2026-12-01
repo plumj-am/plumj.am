@@ -1,8 +1,12 @@
 # plumj.am
 
-A personal website built with [Topcoat](https://github.com/tokio-rs/topcoat).
+A personal website. The main site is plain HTML and CSS with a Tailwind build; the offline variant
+is built with [Topcoat](https://github.com/tokio-rs/topcoat).
 
-- [`normal/`](./normal): The normal website
+- [`normal/`](./normal): The normal website (static HTML/CSS)
+   - [`normal/posts/`](./normal/posts): Markdown blog posts
+   - [`normal/generate.nu`](./normal/generate.nu): Renders all normal-site pages from partials, page
+     bodies, and posts with help from cmark-gfm
 - [`nerd/`](./nerd): NeoVim inspired website [offline]
 - [`libs/`](./libs): Shared data and hacks
 

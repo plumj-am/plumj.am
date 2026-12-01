@@ -1,0 +1,72 @@
+<div
+			class="relative group flex items-center justify-center h-18 sm:h-8 border-t-1 border-x-1 border-fg w-full max-w-5xl mx-auto">
+			<p class="sm:text-xs flex flex-col sm:flex-row items-center">
+				<span class="md:group-hover:translate-x-[-20px] transition-translate duration-300"
+					>Copyright © 2025-present</span
+				><img
+					class="h-4 px-2 md:group-hover:scale-500 md:group-hover:translate-y-[-40px] transition-translate-y duration-300 animate-bounce"
+					src="/assets/plumjam-nobg.png"
+					alt="plumjam" /><span
+					class="md:group-hover:translate-x-[20px] transition-translate duration-300">
+					<span class="text-purple-light pr-2">plumjam</span>&lt;git@plumj.am&gt;</span
+				>
+			</p>
+		</div>
+		<script>
+			(() => {
+				const themes = ["auto", "light", "dark"];
+				const root = document.documentElement;
+
+				const toggle = document.getElementById("theme-toggle");
+				if (toggle) {
+					toggle.addEventListener("click", () => {
+						const current = root.dataset.theme || themes[0];
+						const next = themes[(themes.indexOf(current) + 1) % themes.length];
+						root.dataset.theme = next;
+						document.cookie = "theme=" + next + "; path=/; max-age=31536000; samesite=lax";
+						toggle.blur();
+					});
+				}
+
+				const copy = document.getElementById("copy-email");
+				if (copy) {
+					copy.addEventListener("click", () => {
+						navigator.clipboard.writeText(copy.dataset.email || "").catch(() => {});
+						const existing = document.querySelector(".copy-toast");
+						if (existing) existing.remove();
+
+						const toast = document.createElement("div");
+						toast.className = "copy-toast";
+						toast.setAttribute("role", "status");
+						toast.setAttribute("aria-live", "polite");
+						toast.textContent = "Email copied to clipboard";
+						Object.assign(toast.style, {
+							position: "fixed",
+							bottom: "1.5rem",
+							right: "1.5rem",
+							padding: "0.35rem 0.75rem",
+							borderRadius: "9999px",
+							fontSize: "0.75rem",
+							fontFamily: "inherit",
+							background: "rgba(0, 0, 0, 0.75)",
+							color: "#f2eeeb",
+							boxShadow: "0 4px 14px rgba(0, 0, 0, 0.25)",
+							zIndex: "9999",
+							opacity: "0",
+							transition: "opacity 150ms ease-in-out",
+							pointerEvents: "none",
+						});
+						document.body.appendChild(toast);
+						requestAnimationFrame(() => {
+							toast.style.opacity = "1";
+						});
+						setTimeout(() => {
+							toast.style.opacity = "0";
+							setTimeout(() => toast.remove(), 200);
+						}, 1600);
+					});
+				}
+			})();
+		</script>
+	</body>
+</html>

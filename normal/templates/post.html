@@ -1,0 +1,68 @@
+<main class="flex flex-col grow max-w-5xl w-full mx-auto">
+	<div class="flex flex-col py-6">
+		<div class="border border-fg p-4 relative">
+			<div class="flex justify-between items-start">
+				<h1 class="text-3xl font-bold text-fg mb-3">{{TITLE}}</h1>
+				<p class="text-lg text-fg opacity-60">#{{NUMBER}}</p>
+			</div>
+			<div class="text-md text-fg flex items-end justify-between">
+				<p class="opacity-60 flex flex-col sm:flex-row w-full sm:items-center">
+					{{DATE}}
+					<span class="text-xs opacity-40 sm:ml-2">(last edit: {{EDITED}})</span>
+				</p>
+				<span class="group flex items-center"
+					><img
+						class="w-4 mr-2 group-hover:scale-400 group-hover:translate-x-[-30px] transition-all duration-300 animate-bounce"
+						src="/assets/plumjam-nobg.png"
+						alt="plumjam" /><span class="text-purple-light text-sm sm:text-base mr-4"
+						>plumjam</span
+					></span
+				>
+			</div>
+		</div>
+		<article class="border-x border-fg px-4 py-6">
+			<div class="markdown">{{CONTENT}}</div>
+			<div class="mt-8 w-full">
+				<hr class="opacity-20" />
+				<p class="mt-8 mb-4 flex flex-col">You can find me on...</p>
+				<p class="mt-2">
+					Xitter:
+					<a
+						class="ml-2 hover:text-purple-light opacity-80 hover:opacity-100"
+						href="https://x.com/plumj_am"
+						>@plumj_am</a
+					>
+				</p>
+				<p>
+					GitHub:
+					<a
+						class="ml-2 hover:text-purple-light opacity-80 hover:opacity-100"
+						href="https://github.com/plumj-am"
+						>plumj-am</a
+					>
+				</p>
+				<p>
+					Forgejo:
+					<a
+						class="ml-2 hover:text-purple-light opacity-80 hover:opacity-100"
+						href="https://git.plumj.am/plumjam"
+						>plumjam</a
+					>
+				</p>
+				<p>
+					Matrix:
+					<a
+						class="ml-2 hover:text-purple-light opacity-80 hover:opacity-100"
+						href="https://matrix.to/#/@plumjam:plumj.am"
+						>@plumjam:plumj.am</a
+					>
+				</p>
+			</div>
+		</article>
+		<a
+			href="/blog.html"
+			class="group border border-fg p-4 hover:bg-purple-light hover:scale-105 transition-all duration-100 text-fg"
+			>← Back to the blog list.</a
+		>
+	</div>
+</main>
