@@ -1,6 +1,6 @@
 //! Vim-style scrolling keys and the browser behaviour behind them.
 
-use libs::behaviour::COPY_EMAIL;
+use crate::libs::behaviour::COPY_EMAIL;
 
 /// A scroll target for a keypress.
 #[derive(Clone, Copy)]

@@ -1,22 +1,75 @@
 [package]
-authors.workspace    = true
-edition.workspace    = true
-license.workspace    = true
-name                 = "nerd"
-repository.workspace = true
-version.workspace    = true
+authors    = [ "plumjam <git@plumj.am>" ]
+edition    = "2024"
+license    = "Copyright (c) 2025-present plumjam <git@plumj.am>"
+name       = "nerd"
+repository = "https://github.com/plumj-am/plumj.am"
+version    = "0.0.1"
 
 [[bin]]
 name = "nerd"
 path = "main.rs"
 
-[lints]
-workspace = true
+[lints.clippy]
+pedantic    = { level = "warn", priority = -1 }
+restriction = { level = "warn", priority = -1 }
+
+allow_attributes_without_reason   = "allow"
+arbitrary_source_item_ordering    = "allow"
+blanket_clippy_restriction_lints  = "allow"
+definition_in_module_root         = "allow"
+empty_enum_variants_with_brackets = "allow"
+exhaustive_enums                  = "allow"
+exhaustive_structs                = "allow"
+expect_used                       = "allow"
+float_arithmetic                  = "allow"
+impl_trait_in_params              = "allow"
+implicit_return                   = "allow"
+let_underscore_must_use           = "allow"
+let_underscore_untyped            = "allow"
+min_ident_chars                   = "allow"
+missing_docs_in_private_items     = "allow"
+missing_inline_in_public_items    = "allow"
+mod_module_files                  = "allow"
+non_ascii_literal                 = "allow"
+print_stderr                      = "allow"
+print_stdout                      = "allow"
+pub_use                           = "allow"
+question_mark_used                = "allow"
+same_name_method                  = "allow"
+separated_literal_suffix          = "allow"
+shadow_reuse                      = "allow"
+shadow_same                       = "allow"
+shadow_unrelated                  = "allow"
+single_call_fn                    = "allow"
+string_slice                      = "allow"
+todo                              = "allow"
+unwrap_used                       = "deny"
+use_debug                         = "allow"
 
 [dependencies]
-libs.workspace    = true
-tokio.workspace   = true
-topcoat.workspace = true
+tokio = { default-features = false, features = [ "macros", "rt-multi-thread" ], version = "1.51.1" }
+topcoat = { default-features = false, features = [
+  "cookie",
+  "discover",
+  "font-fontsource",
+  "fs",
+  "icon-iconify",
+  "router",
+  "serve",
+  "tailwind",
+  "view",
+], version = "0.10.0" }
 
 [build-dependencies]
-topcoat.workspace = true
+topcoat = { default-features = false, features = [
+  "cookie",
+  "discover",
+  "font-fontsource",
+  "fs",
+  "icon-iconify",
+  "router",
+  "serve",
+  "tailwind",
+  "view",
+], version = "0.10.0" }

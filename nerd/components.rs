@@ -1,7 +1,6 @@
 //! The editor chrome: the fixed navbar, the vim-style statusline, and the
 //! copy-email button.
 
-use libs::data::ME;
 use topcoat::{
     Result,
     router::href,
@@ -12,7 +11,10 @@ use topcoat::{
     },
 };
 
-use crate::keys::KEYMAPS;
+use crate::{
+    keys::KEYMAPS,
+    libs::data::ME,
+};
 
 /// The top bar: the home shortcut, the keymap hints and the social links.
 #[component]

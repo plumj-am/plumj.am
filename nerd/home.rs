@@ -1,6 +1,5 @@
 //! The home "file".
 
-use libs::data::ME;
 use topcoat::{
     Result,
     view::{
@@ -12,6 +11,7 @@ use topcoat::{
 
 use crate::{
     components::copy_email_button,
+    libs::data::ME,
     lines::{
         LineType,
         hi_cursor,

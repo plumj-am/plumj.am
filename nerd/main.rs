@@ -4,6 +4,7 @@ mod app;
 mod components;
 mod home;
 mod keys;
+mod libs;
 mod lines;
 
 #[tokio::main]

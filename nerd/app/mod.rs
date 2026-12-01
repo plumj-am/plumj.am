@@ -10,7 +10,6 @@ use std::{
 
 use topcoat::{
     Result,
-    context::Cx,
     dev,
     font::{
         self,
@@ -85,7 +84,7 @@ not_found!();
 
 /// The editor frame wrapping every page.
 #[layout]
-async fn shell(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
+async fn shell(slot: Slot<'_>) -> Result<impl View> {
     Ok(view! {
         <!DOCTYPE html>
         <html>

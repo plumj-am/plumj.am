@@ -8,7 +8,6 @@ is built with [Topcoat](https://github.com/tokio-rs/topcoat).
    - [`normal/generate.nu`](./normal/generate.nu): Renders all normal-site pages from partials, page
      bodies, and posts with help from cmark-gfm
 - [`nerd/`](./nerd): NeoVim inspired website [offline]
-- [`libs/`](./libs): Shared data and hacks
 
 ## Contributing
 
