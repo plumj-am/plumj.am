@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
 
 /* Scan the static pages for the classes they use. */
-@source "./generated/**/*.html";
+@source "./**/*.html";
 
 @theme {
 	--default-font-family: "JetBrains Mono", sans-serif;
@@ -69,6 +69,22 @@ body {
 	margin: 0;
 	padding: 0;
 	scroll-snap-type: y mandatory;
+}
+
+/* The active navigation link is marked with `aria-current="page"`. */
+a[aria-current="page"] {
+	background-color: var(--color-active);
+	color: var(--color-base-light);
+}
+
+a[aria-current="page"]:hover {
+	background-color: var(--color-active);
+}
+
+@media (min-width: 48rem) {
+	a[aria-current="page"] > p {
+		scale: 150%;
+	}
 }
 
 /* Text-only links that open in a new tab get an external-link arrow. Links

@@ -1,0 +1,8 @@
+<entry>
+  <title>{{TITLE}}</title>
+  <id>{{URL}}</id>
+  <link href="{{URL}}"/>
+  <published>{{PUBLISHED}}</published>
+  <updated>{{UPDATED}}</updated>
+  <summary>{{BRIEF}}</summary>
+</entry>

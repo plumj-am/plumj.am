@@ -149,21 +149,7 @@
           };
 
           packages = fix (packages: {
-            # The normal site is plain HTML and CSS.
-            normal =
-              pkgs.runCommand "normal-site"
-                {
-                  nativeBuildInputs = singleton pkgs.cmark-gfm;
-                }
-                ''
-                  mkdir --parents $out/share/normal
-                  cp --recursive --no-preserve=mode ${./normal}/. $out/share/normal/
-                  cd $out/share/normal
-                  ${getExe pkgs.nushell} generate.nu
-                  ${getExe pkgs.tailwindcss_4} --input input.css --output generated/tailwind.css --minify
-                  rm --recursive input.css generate.nu posts pages partials templates assets fonts fonts.css
-                  rm --force tailwind.css
-                '';
+            normal = import ./normal { inherit pkgs lib; };
 
             nerd = pkgs.rustPlatform.buildRustPackage (
               {
@@ -219,8 +205,7 @@
         let
           cfg = config.services.plumjam-website;
 
-          assetsDir =
-            if cfg.assetsDir != null then cfg.assetsDir else "${cfg.package}/share/nerd/assets";
+          assetsDir = if cfg.assetsDir != null then cfg.assetsDir else "${cfg.package}/share/nerd/assets";
         in
         {
           options.services.plumjam-website = {

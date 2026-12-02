@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{TITLE}}</title>
+  <id>{{BASE_URL}}/</id>
+  <link href="{{BASE_URL}}/"/>
+  <link rel="self" href="{{BASE_URL}}/atom.xml"/>
+  <updated>{{UPDATED}}</updated>
+  <author><name>{{TITLE}}</name></author>
+  {{POSTS}}
+</feed>

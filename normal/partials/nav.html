@@ -2,13 +2,15 @@
 	<div class="grid grid-cols-4 w-full h-full text-md sm:text-xl md:text-2xl tracking">
 		<a
 			href="/"
-			class="group flex items-center justify-center w-full h-full border-fg hover:bg-[var(--color-hover)] transition-scale duration-100 hover:scale-120 hover:shadow-[inset_0_0_0_1px_var(--color-fg)] hover:border-0 border-r-1 hover:z-10{{HOME_ACTIVE}}">
-			<p class="transition-scale duration-100 {{HOME_SCALE}}">HOME</p>
+			data-nav="home"
+			class="group flex items-center justify-center w-full h-full border-fg hover:bg-[var(--color-hover)] transition-scale duration-100 hover:scale-120 hover:shadow-[inset_0_0_0_1px_var(--color-fg)] hover:border-0 border-r-1 hover:z-10">
+			<p class="transition-scale duration-100">HOME</p>
 		</a>
 		<a
 			href="/blog.html"
-			class="group flex items-center justify-center w-full h-full border-fg hover:bg-[var(--color-hover)] transition-scale duration-100 hover:scale-120 hover:shadow-[inset_0_0_0_1px_var(--color-fg)] hover:border-0 border-r-1 hover:z-10{{BLOG_ACTIVE}}">
-			<p class="transition-scale duration-100 {{BLOG_SCALE}}">BLOG</p>
+			data-nav="blog"
+			class="group flex items-center justify-center w-full h-full border-fg hover:bg-[var(--color-hover)] transition-scale duration-100 hover:scale-120 hover:shadow-[inset_0_0_0_1px_var(--color-fg)] hover:border-0 border-r-1 hover:z-10">
+			<p class="transition-scale duration-100">BLOG</p>
 		</a>
 		<a
 			href="https://github.com/plumj-am"
@@ -19,8 +21,9 @@
 		</a>
 		<a
 			href="/contact.html"
-			class="group flex items-center justify-center w-full h-full border-fg hover:bg-[var(--color-hover)] transition-scale duration-100 hover:scale-120 hover:shadow-[inset_0_0_0_1px_var(--color-fg)] hover:border-0 border-r-1 hover:z-10{{CONTACT_ACTIVE}}">
-			<p class="transition-scale duration-100 {{CONTACT_SCALE}}">CONTACT</p>
+			data-nav="contact"
+			class="group flex items-center justify-center w-full h-full border-fg hover:bg-[var(--color-hover)] transition-scale duration-100 hover:scale-120 hover:shadow-[inset_0_0_0_1px_var(--color-fg)] hover:border-0 border-r-1 hover:z-10">
+			<p class="transition-scale duration-100">CONTACT</p>
 		</a>
 	</div>
 	<div class="absolute bottom-[-25] right-0">

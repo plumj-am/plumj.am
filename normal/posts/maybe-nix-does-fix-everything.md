@@ -1,10 +1,10 @@
----
-title: "Maybe Nix does fix everything."
-date: "2025-09-29"
-edited: "2025-09-29"
-slug: "maybe-nix-does-fix-everything"
-brief: "My experience switching from Windows to NixOS."
----
++++
+title = "Maybe Nix does fix everything."
+date = "2025-09-29"
+edited = "2025-09-29"
+slug = "maybe-nix-does-fix-everything"
+brief = "My experience switching from Windows to NixOS."
++++
 
 ## Windows? Why!?
 
